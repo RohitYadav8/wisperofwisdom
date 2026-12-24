@@ -5,7 +5,11 @@ import { prisma } from "../src/lib/prisma";
 
 async function main() {
   const email = "admin@whispersofwisdom.com";
-  const password = "Admin@123";
+  const password = process.env.ADMIN_SETUP_PASSWORD;
+
+  if (!password) {
+    throw new Error("Set ADMIN_SETUP_PASSWORD in .env first.");
+  }
 
   const admin = await prisma.adminUser.findUnique({
     where: {

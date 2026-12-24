@@ -1,0 +1,1199 @@
+/* =====================================================
+   PREMIUM THEME (public website only)
+   .wow-lux sits on the website layout, so the admin panel
+   keeps the original .wow-home colours from globals.css.
+===================================================== */
+.wow-lux,
+.wow-lux .wow-home {
+  --wow-paper: #f0f7ff;
+  --wow-paper-2: #e0ecff;
+  --wow-card: #ffffff;
+  --wow-ink: #0f172a;
+  --wow-ink-2: #3b4a63;
+  --wow-muted: #56657e;
+  --wow-brand: #2563eb;
+  --wow-brand-deep: #1e3a8a;
+  --wow-gold: #96660f;
+  --wow-line: rgba(37, 99, 235, 0.16);
+
+  --lux-hero: linear-gradient(160deg, #ffffff 0%, #f0f7ff 42%, #e0ecff 100%);
+  --lux-text: linear-gradient(100deg, #0f172a 0%, #1d4ed8 52%, #7c3aed 100%);
+  /* the cyan end is deepened so white button text stays readable */
+  --lux-btn: linear-gradient(100deg, #2563eb 0%, #1d66d8 50%, #0b7a9c 100%);
+  --lux-btn-shadow: 0 16px 34px -14px rgba(37, 99, 235, 0.6);
+  --lux-icon: linear-gradient(135deg, #2563eb, #7c3aed);
+  --lux-glass: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(240, 247, 255, 0.74) 55%, rgba(237, 233, 254, 0.72));
+  --lux-shadow: 0 24px 50px -28px rgba(30, 64, 175, 0.34), inset 0 1px 0 #ffffff;
+  --lux-shadow-hover: 0 36px 64px -28px rgba(30, 64, 175, 0.48), inset 0 1px 0 #ffffff;
+  --lux-edge: linear-gradient(135deg, rgba(37, 99, 235, 0.32), rgba(124, 58, 237, 0.16) 50%, rgba(6, 182, 212, 0.32));
+  --lux-beam: conic-gradient(from 0deg, transparent 0 55%, #06b6d4 70%, #2563eb 80%, #7c3aed 90%, transparent 100%);
+  --lux-a1: rgba(59, 130, 246, 0.24);
+  --lux-a2: rgba(139, 92, 246, 0.2);
+  --lux-a3: rgba(6, 182, 212, 0.18);
+  --lux-spot: rgba(96, 165, 250, 0.5);
+}
+
+.dark .wow-lux,
+.dark .wow-lux .wow-home {
+  --wow-paper: #020617;
+  --wow-paper-2: #080f24;
+  --wow-card: #111827;
+  --wow-ink: #f8fafc;
+  --wow-ink-2: #b9c5da;
+  --wow-muted: #8f9db8;
+  --wow-brand: #60a5fa;
+  --wow-brand-deep: #bfdbfe;
+  --wow-gold: #e3c07a;
+  --wow-line: rgba(147, 165, 255, 0.18);
+
+  --lux-hero: linear-gradient(160deg, #020617 0%, #080f24 50%, #111827 100%);
+  --lux-text: linear-gradient(100deg, #f8fafc 0%, #e2ecff 55%, #c4b5fd 100%);
+  --lux-btn: linear-gradient(100deg, #7c3aed 0%, #5b46ea 50%, #2563eb 100%);
+  --lux-btn-shadow: 0 16px 36px -14px rgba(124, 58, 237, 0.75);
+  --lux-icon: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  --lux-glass: linear-gradient(145deg, rgba(30, 41, 82, 0.62), rgba(15, 23, 48, 0.7) 55%, rgba(46, 27, 94, 0.46));
+  --lux-shadow: 0 26px 54px -30px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --lux-shadow-hover: 0 30px 70px -30px rgba(99, 102, 241, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  --lux-edge: linear-gradient(135deg, rgba(59, 130, 246, 0.42), rgba(139, 92, 246, 0.2) 50%, rgba(217, 70, 239, 0.3));
+  --lux-beam: conic-gradient(from 0deg, transparent 0 55%, #06b6d4 70%, #3b82f6 80%, #d946ef 92%, transparent 100%);
+  --lux-a1: rgba(59, 130, 246, 0.27);
+  --lux-a2: rgba(139, 92, 246, 0.27);
+  --lux-a3: rgba(217, 70, 239, 0.13);
+  --lux-spot: rgba(99, 102, 241, 0.5);
+}
+
+.wow-lux {
+  background: var(--wow-paper);
+}
+
+@layer components {
+  /* ---------- text ---------- */
+  .lux-text {
+    background: var(--lux-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    padding-bottom: 0.12em; /* keeps descenders inside the clipped area */
+  }
+
+  /* ---------- surfaces ---------- */
+  .lux-card {
+    position: relative;
+    background: var(--lux-glass);
+    box-shadow: var(--lux-shadow);
+    transition: box-shadow 0.4s ease;
+  }
+  .lux-card:hover {
+    box-shadow: var(--lux-shadow-hover);
+  }
+  .lux-icon {
+    display: grid;
+    place-items: center;
+    color: #fff;
+    background: var(--lux-icon);
+    box-shadow: var(--lux-btn-shadow);
+  }
+  .lux-band {
+    background: linear-gradient(135deg, var(--wow-paper-2), var(--wow-paper) 48%, var(--wow-paper-2));
+  }
+
+  /* Gradient border: a masked 1.5px ring. The moving light is a rotated
+     pseudo-element, so only transform animates. */
+  .lux-border {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    padding: 1.5px;
+    pointer-events: none;
+    background: var(--lux-edge);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+  .lux-border::before {
+    content: "";
+    position: absolute;
+    inset: -75%;
+    background: var(--lux-beam);
+    animation: lux-spin 9s linear infinite;
+  }
+
+  /* ---------- buttons ---------- */
+  .lux-btn {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+  }
+  .lux-btn:hover {
+    transform: translateY(-2px);
+  }
+  .lux-btn:active {
+    transform: translateY(0) scale(0.98);
+  }
+  .lux-btn-solid {
+    color: #fff;
+    background: var(--lux-btn);
+    box-shadow: var(--lux-btn-shadow);
+  }
+  .lux-btn-solid:hover {
+    filter: brightness(1.08);
+  }
+  .lux-btn-ghost {
+    color: var(--wow-ink);
+    background: var(--lux-glass);
+    box-shadow: inset 0 0 0 1.5px var(--wow-line);
+  }
+  .lux-btn-ghost:hover {
+    box-shadow: inset 0 0 0 1.5px var(--wow-brand);
+  }
+  .lux-btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.42) 50%, transparent 65%);
+    transform: translateX(-110%);
+  }
+  .lux-btn:hover::after {
+    transform: translateX(110%);
+    transition: transform 0.8s ease;
+  }
+  .lux-btn-shimmer::after,
+  .lux-btn-shimmer:hover::after {
+    animation: lux-shimmer 4.5s ease-in-out infinite;
+  }
+
+  /* ---------- links ---------- */
+  .lux-underline {
+    background: linear-gradient(90deg, #3b82f6, #a78bfa) 0 100% / 0 2px no-repeat;
+    transition: background-size 0.35s ease, color 0.3s ease;
+  }
+  .lux-underline:hover,
+  .group:hover > .lux-underline {
+    background-size: 100% 2px;
+  }
+
+  /* ---------- fields ---------- */
+  .lux-field {
+    position: relative;
+    border-radius: 1rem;
+  }
+  .lux-field::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 1.125rem;
+    background: linear-gradient(100deg, #2563eb, #06b6d4, #8b5cf6);
+    opacity: 0;
+    transform: scale(0.985);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+  .lux-field:focus-within::before {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ---------- aurora (plain radial gradients, no blur filters) ---------- */
+  .lux-aurora {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  /* fades out at the section edges, so neighbouring sections have no seam */
+  .lux-aurora-fade {
+    -webkit-mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent);
+    mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent);
+  }
+  .lux-aurora > i {
+    position: absolute;
+    width: 62rem;
+    height: 46rem;
+    animation: lux-drift 22s ease-in-out infinite alternate;
+  }
+  .lux-aurora > i:nth-child(1) {
+    left: -22rem;
+    top: -18rem;
+    background: radial-gradient(closest-side, var(--lux-a1), transparent);
+  }
+  .lux-aurora > i:nth-child(2) {
+    right: -18rem;
+    top: -10rem;
+    background: radial-gradient(closest-side, var(--lux-a2), transparent);
+    animation-duration: 28s;
+    animation-direction: alternate-reverse;
+  }
+  .lux-aurora > i:nth-child(3) {
+    left: 24%;
+    bottom: -24rem;
+    background: radial-gradient(closest-side, var(--lux-a3), transparent);
+    animation-duration: 34s;
+  }
+
+  /* ---------- waves ---------- */
+  .lux-wave {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: clamp(36px, 6vw, 88px);
+    overflow: hidden;
+    pointer-events: none;
+    color: var(--wow-paper);
+  }
+  .lux-wave-top {
+    bottom: auto;
+    top: -1px;
+    transform: scaleY(-1);
+  }
+  .lux-wave svg {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 200%;
+    height: 100%;
+    animation: lux-wave 26s linear infinite;
+  }
+  .lux-wave svg:first-child {
+    height: 88%;
+    opacity: 0.5;
+    animation-duration: 17s;
+    animation-direction: reverse;
+  }
+
+  /* ---------- book showcase ---------- */
+  .lux-spot {
+    background: radial-gradient(closest-side, var(--lux-spot), transparent);
+    animation: lux-pulse 7s ease-in-out infinite;
+  }
+  .lux-float {
+    animation: lux-float 6.5s ease-in-out infinite;
+  }
+  .lux-shadow {
+    background: radial-gradient(closest-side, rgba(15, 23, 42, 0.5), transparent);
+    animation: lux-shadow 6.5s ease-in-out infinite;
+  }
+  .dark .lux-shadow {
+    background: radial-gradient(closest-side, rgba(0, 0, 0, 0.9), transparent);
+  }
+  /* light ring: conic gradient masked to a thin circle */
+  .lux-ring {
+    border-radius: 9999px;
+    background: conic-gradient(from 0deg, transparent 0 8%, #06b6d4 28%, #3b82f6 46%, #8b5cf6 64%, #d9b572 82%, transparent 96%);
+    -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+    mask: radial-gradient(closest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+    animation: lux-spin 16s linear infinite;
+  }
+  /* the same ring laid flat, so it circles the book */
+  .lux-orbit {
+    animation: lux-orbit 9s linear infinite;
+  }
+
+  /* entrance used by the hero: CSS, so it runs before hydration */
+  .lux-rise {
+    animation: lux-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: var(--d, 0s);
+  }
+  .lux-book-in {
+    animation: lux-book-in 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .lux-bob {
+    animation: lux-bob 4s ease-in-out infinite;
+  }
+}
+
+@keyframes lux-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes lux-orbit {
+  from { transform: perspective(1100px) rotateX(74deg) rotate(0deg); }
+  to { transform: perspective(1100px) rotateX(74deg) rotate(360deg); }
+}
+@keyframes lux-shimmer {
+  0%, 55% { transform: translateX(-110%); }
+  85%, 100% { transform: translateX(110%); }
+}
+@keyframes lux-drift {
+  from { transform: translate3d(-4%, -3%, 0) scale(1); }
+  to { transform: translate3d(9%, 8%, 0) scale(1.16); }
+}
+@keyframes lux-wave {
+  to { transform: translateX(-50%); }
+}
+@keyframes lux-pulse {
+  50% { transform: scale(1.08); opacity: 0.8; }
+}
+@keyframes lux-float {
+  50% { transform: translateY(-14px); }
+}
+@keyframes lux-shadow {
+  50% { transform: scale(0.86); opacity: 0.65; }
+}
+@keyframes lux-bob {
+  50% { transform: translateY(-4px) rotate(-5deg); }
+}
+@keyframes lux-rise {
+  from { opacity: 0; transform: translateY(32px); }
+}
+@keyframes lux-book-in {
+  from { opacity: 0; transform: translateX(70px) scale(0.9); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wow-lux [class*="lux-"],
+  .wow-lux [class*="lux-"]::before,
+  .wow-lux [class*="lux-"]::after,
+  .wow-lux .lux-aurora > i,
+  .wow-lux .lux-map-radar > i::before,
+  .wow-lux .lux-map-node circle,
+  .wow-lux .lux-map-drop svg,
+  .wow-lux .lux-wave svg {
+    animation: none;
+    transition: none;
+  }
+  .wow-lux .lux-orbit {
+    transform: perspective(1100px) rotateX(74deg);
+  }
+}
+
+/* =====================================================
+   LATEST REVIEWS
+===================================================== */
+.wow-lux {
+  --review-bg: linear-gradient(135deg, #ffffff 0%, #eff6ff 48%, #f5f3ff 100%);
+  --review-card: linear-gradient(150deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.72));
+  --review-cyan: linear-gradient(135deg, rgba(6, 182, 212, 0.6), rgba(37, 99, 235, 0.45));
+  --review-violet: linear-gradient(135deg, rgba(139, 92, 246, 0.55), rgba(168, 85, 247, 0.45));
+  --review-wave: 0.2;
+}
+.dark .wow-lux {
+  --review-bg: linear-gradient(135deg, #020617 0%, #0b1120 48%, #171033 100%);
+  --review-card: linear-gradient(150deg, rgba(19, 28, 54, 0.84), rgba(13, 14, 36, 0.8));
+  --review-cyan: linear-gradient(135deg, #22d3ee, #2563eb);
+  --review-violet: linear-gradient(135deg, #8b5cf6, #a855f7);
+  --review-wave: 0.22;
+}
+
+@layer components {
+  .lux-review-bg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: var(--review-bg);
+    -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+    mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+  }
+  .lux-review-glow {
+    position: absolute;
+    width: 56rem;
+    height: 44rem;
+    background: radial-gradient(closest-side, var(--glow), transparent);
+    animation: lux-drift 24s ease-in-out infinite alternate;
+  }
+  .lux-review-wave {
+    position: absolute;
+    left: 0;
+    width: 200%;
+    max-width: none;
+    height: 22rem;
+    opacity: var(--review-wave);
+    animation: lux-wave 32s linear infinite;
+  }
+  .lux-review-word {
+    display: inline-block;
+    padding-bottom: 0.08em;
+    background: linear-gradient(100deg, #2563eb, #7c3aed);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .dark .lux-review-word {
+    background-image: linear-gradient(100deg, #60a5fa, #a78bfa);
+  }
+
+  /* ---------- card ---------- */
+  .lux-review-cyan {
+    --tone: 14 165 233;
+    --lux-edge: var(--review-cyan);
+    --lux-beam: conic-gradient(transparent 0 50%, #22d3ee 70%, #ffffff 80%, #2563eb 90%, transparent);
+  }
+  .lux-review-violet {
+    --tone: 139 92 246;
+    --lux-edge: var(--review-violet);
+    --lux-beam: conic-gradient(transparent 0 50%, #8b5cf6 70%, #ffffff 80%, #c026d3 90%, transparent);
+  }
+  .lux-review-card {
+    --card-shadow: 0 24px 54px -30px rgba(30, 64, 175, 0.35);
+    --card-shadow-hover: 0 34px 66px -26px rgb(var(--tone) / 0.45);
+    position: relative;
+    background: var(--review-card);
+    box-shadow: var(--card-shadow);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+  }
+  .dark .lux-review-card {
+    --card-shadow: 0 0 30px -10px rgb(var(--tone) / 0.45);
+    --card-shadow-hover: 0 0 52px -8px rgb(var(--tone) / 0.6);
+  }
+  .lux-review-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--card-shadow-hover);
+  }
+  .lux-review-wash,
+  .lux-review-spot {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+  .lux-review-wash {
+    background: linear-gradient(150deg, rgb(var(--tone) / 0.1), transparent 55%, rgb(var(--tone) / 0.14));
+  }
+  .lux-review-spot {
+    background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 0%), rgb(var(--tone) / 0.17), transparent 70%);
+  }
+  .lux-review-card:hover > .lux-review-wash,
+  .lux-review-card:hover > .lux-review-spot {
+    opacity: 1;
+  }
+  /* the border light only travels while the card is hovered */
+  .lux-review-card > .lux-border::before {
+    opacity: 0;
+    animation-duration: 5s;
+    animation-play-state: paused;
+    transition: opacity 0.35s ease;
+  }
+  .lux-review-card:hover > .lux-border::before {
+    opacity: 1;
+    animation-play-state: running;
+  }
+  .lux-review-book {
+    transition: transform 0.35s ease;
+  }
+  .lux-review-card:hover .lux-review-book {
+    transform: scale(1.05);
+  }
+
+  /* ---------- button: gradient outline that fills on hover ---------- */
+  .lux-review-btn {
+    color: var(--wow-ink);
+    border: 1.5px solid transparent;
+    background:
+      linear-gradient(var(--wow-card), var(--wow-card)) padding-box,
+      linear-gradient(100deg, #06b6d4, #2563eb, #8b5cf6) border-box;
+    transition: transform 0.35s ease, color 0.35s ease, box-shadow 0.35s ease;
+  }
+  .lux-review-btn::before {
+    content: "";
+    position: absolute;
+    inset: -1.5px;
+    z-index: -2;
+    border-radius: inherit;
+    background: var(--lux-btn);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+  .lux-review-btn:hover,
+  .lux-review-btn:focus-visible {
+    color: #fff;
+    box-shadow: var(--lux-btn-shadow);
+  }
+  .lux-review-btn:hover::before,
+  .lux-review-btn:focus-visible::before {
+    transform: none;
+  }
+  .lux-review-btn:focus-visible {
+    outline: 2px solid var(--wow-brand);
+    outline-offset: 3px;
+  }
+}
+
+/* =====================================================
+   PRODUCT PAGE
+===================================================== */
+.lux-product {
+  --lux-hero: linear-gradient(160deg, #ffffff 0%, #eff6ff 45%, #f5f3ff 100%);
+  --lux-btn: linear-gradient(100deg, #2563eb, #7c3aed);
+}
+.dark .lux-product {
+  --lux-hero: linear-gradient(160deg, #020617 0%, #080f24 50%, #0b1120 100%);
+}
+.lux-product :is(a, button, input[type="checkbox"]):focus-visible {
+  outline: 2px solid var(--wow-brand);
+  outline-offset: 3px;
+}
+
+@layer components {
+  /* the light theme starts and ends deeper than #d4af37 so the price stays readable on white */
+  .lux-gold {
+    background: linear-gradient(100deg, #8a6210, #b8860b 50%, #8a6210);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .dark .lux-gold {
+    background-image: linear-gradient(100deg, #d4af37, #f3dc8f 50%, #d4af37);
+  }
+  .lux-star {
+    fill: #d4af37;
+    color: #b08d22;
+  }
+  .dark .lux-star {
+    color: #d4af37;
+  }
+  .lux-border-strong {
+    padding: 2px;
+    background: linear-gradient(135deg, #06b6d4, #3b82f6 45%, #a855f7);
+  }
+  .lux-check {
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+  .lux-check:checked {
+    border-color: transparent;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    transform: scale(1.05);
+  }
+}
+
+/* =====================================================
+   ADD A REVIEW FORM
+===================================================== */
+@layer components {
+  .lux-form {
+    --lux-edge: linear-gradient(135deg, rgba(6, 182, 212, 0.45), rgba(37, 99, 235, 0.4) 40%, rgba(124, 58, 237, 0.45));
+    background: linear-gradient(150deg, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.78));
+    box-shadow: 0 28px 60px -32px rgba(30, 64, 175, 0.4);
+  }
+  .dark .lux-form {
+    --lux-edge: linear-gradient(135deg, #06b6d4, #3b82f6 35%, #8b5cf6 70%, #a855f7);
+    background: linear-gradient(150deg, rgba(17, 26, 54, 0.9), rgba(14, 14, 38, 0.86));
+    box-shadow: 0 0 46px -12px rgba(99, 102, 241, 0.55);
+  }
+  .lux-form-input {
+    border: 1.5px solid transparent;
+    background:
+      linear-gradient(var(--wow-card), var(--wow-card)) padding-box,
+      linear-gradient(100deg, #93c5fd, #c4b5fd) border-box;
+  }
+  .dark .lux-form-input {
+    background:
+      linear-gradient(#0d1530, #0d1530) padding-box,
+      linear-gradient(100deg, #2b4a86, #4f3a8f) border-box;
+  }
+  .lux-form .lux-field {
+    transition: box-shadow 0.3s ease;
+  }
+  .lux-form .lux-field:focus-within {
+    box-shadow: 0 0 0 5px rgba(99, 102, 241, 0.14), 0 10px 30px -12px rgba(99, 102, 241, 0.55);
+  }
+  .lux-form-star:hover {
+    filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.75));
+  }
+  .lux-form-submit:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 34px -4px rgba(124, 58, 237, 0.65);
+  }
+  .lux-form-submit:active {
+    transform: scale(0.97);
+  }
+}
+
+/* =====================================================
+   ENQUIRY POPUP
+===================================================== */
+@layer components {
+  .lux-enquiry {
+    font-family: var(--font-wow-sans), system-ui, sans-serif;
+    /* the cyan end is deepened so the white button text stays readable */
+    --lux-btn: linear-gradient(100deg, #0b7a9c, #2563eb 50%, #7c3aed);
+    background: linear-gradient(145deg, #ffffff 0%, #eff6ff 52%, #f5f3ff 100%);
+    box-shadow: 0 40px 90px -30px rgba(15, 23, 42, 0.55);
+  }
+  .dark .lux-enquiry {
+    background: linear-gradient(145deg, rgba(8, 14, 34, 0.97) 0%, rgba(11, 17, 32, 0.96) 48%, rgba(23, 16, 51, 0.97) 100%);
+    box-shadow: 0 0 70px -14px rgba(99, 102, 241, 0.6), 0 40px 90px -30px #000;
+  }
+  .lux-enquiry > .lux-border {
+    padding: 2px;
+  }
+  .lux-enquiry-wave {
+    opacity: 0.3;
+    animation: lux-enquiry-wave 11s ease-in-out infinite alternate;
+  }
+  .dark .lux-enquiry-wave {
+    opacity: 0.42;
+  }
+  .lux-enquiry-close {
+    border: 1.5px solid transparent;
+    background:
+      linear-gradient(var(--wow-card), var(--wow-card)) padding-box,
+      linear-gradient(135deg, #06b6d4, #3b82f6, #8b5cf6) border-box;
+    transition: box-shadow 0.3s ease;
+  }
+  .lux-enquiry-close:hover {
+    box-shadow: 0 0 24px -2px rgba(99, 102, 241, 0.7);
+  }
+  .lux-enquiry :is(button, input[type="checkbox"]):focus-visible {
+    outline: 2px solid var(--wow-brand);
+    outline-offset: 3px;
+  }
+}
+@keyframes lux-enquiry-wave {
+  from { transform: translate3d(-10px, -8px, 0); }
+  to { transform: translate3d(14px, 8px, 0) scale(1.06); }
+}
+
+/* =====================================================
+   10-DAY CHALLENGE PAGE
+===================================================== */
+@layer components {
+  .lux-challenge-word {
+    display: inline-block;
+    padding-bottom: 0.08em;
+    background: linear-gradient(100deg, #0e7490, #2563eb 45%, #7c3aed);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .dark .lux-challenge-word {
+    background-image: linear-gradient(100deg, #22d3ee, #60a5fa 45%, #a78bfa);
+  }
+  .lux-challenge-gold,
+  .lux-btn-gold {
+    color: #2a1c02;
+    background: linear-gradient(120deg, #f3dc9f, #e5c376 45%, #cf9f3f);
+    box-shadow: 0 12px 28px -12px rgba(190, 140, 40, 0.75);
+  }
+  .lux-btn-gold:hover {
+    box-shadow: 0 0 34px -4px rgba(229, 195, 118, 0.85);
+  }
+
+  /* ---------- calendar: one 12s sweep, 1.2s per day ---------- */
+  .lux-challenge-day {
+    position: relative;
+    color: var(--wow-ink-2);
+    border: 1.5px solid var(--wow-line);
+    background: var(--wow-card);
+    animation: lux-rise 0.5s ease-out both;
+    animation-delay: calc(0.3s + var(--i) * 0.08s);
+  }
+  .dark .lux-challenge-day {
+    background: #0d1530;
+  }
+  .lux-challenge-day::after {
+    content: attr(data-day);
+    position: absolute;
+    inset: -1.5px;
+    display: grid;
+    place-items: center;
+    border-radius: inherit;
+    color: #fff;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    box-shadow: 0 0 0 2px #e5c376, 0 0 24px rgba(124, 58, 237, 0.55);
+    opacity: 0;
+    animation: lux-challenge-day 12s linear infinite;
+    animation-delay: calc(1.4s + var(--i) * 1.2s);
+  }
+  .lux-challenge-bar {
+    background: linear-gradient(90deg, #06b6d4, #3b82f6 40%, #8b5cf6 75%, #e5c376);
+    transform-origin: left;
+    animation: lux-challenge-bar 12s linear 1.4s infinite backwards;
+  }
+
+  /* ---------- benefits ---------- */
+  .lux-review-blue {
+    --tone: 59 130 246;
+    --lux-edge: linear-gradient(135deg, rgba(37, 99, 235, 0.5), rgba(6, 182, 212, 0.4));
+    --lux-beam: conic-gradient(transparent 0 50%, #3b82f6 70%, #ffffff 80%, #06b6d4 90%, transparent);
+  }
+  .dark .lux-review-blue {
+    --lux-edge: linear-gradient(135deg, #3b82f6, #06b6d4);
+  }
+  /* light in both themes, so its text colour is fixed */
+  .lux-review-card.lux-challenge-featured {
+    color: #0f172a;
+    background: linear-gradient(155deg, #ffffff 0%, #dbeafe 52%, #ddd6fe 100%);
+  }
+  .lux-review-card.lux-challenge-featured > .lux-border::before {
+    opacity: 1;
+    animation-play-state: running;
+    animation-duration: 9s;
+  }
+
+  /* ---------- timeline ---------- */
+  .lux-challenge-line,
+  .lux-challenge-line-y {
+    background: linear-gradient(90deg, #06b6d4, #3b82f6 50%, #a855f7);
+    -webkit-mask: radial-gradient(circle, #000 1.6px, transparent 2.1px) 0 0 / 12px 4px;
+    mask: radial-gradient(circle, #000 1.6px, transparent 2.1px) 0 0 / 12px 4px;
+  }
+  .lux-challenge-line-y {
+    background: linear-gradient(#3b82f6, #a855f7);
+    -webkit-mask-size: 4px 12px;
+    mask-size: 4px 12px;
+  }
+  .lux-challenge-step::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: rgba(99, 102, 241, 0.45);
+    animation: lux-challenge-pulse 3.6s ease-out infinite;
+  }
+  .lux-challenge-step > .lux-icon {
+    position: relative;
+  }
+}
+@keyframes lux-challenge-day {
+  0% { opacity: 0; }
+  2%, 9% { opacity: 1; }
+  12%, 100% { opacity: 0; }
+}
+@keyframes lux-challenge-bar {
+  from { transform: scaleX(0); }
+}
+@keyframes lux-challenge-pulse {
+  from { transform: scale(1); opacity: 0.7; }
+  70%, 100% { transform: scale(1.38); opacity: 0; }
+}
+
+/* =====================================================
+   CONTACT PAGE
+   Map animations only define their hidden state inside
+   keyframes, so without motion the finished map shows.
+===================================================== */
+@layer components {
+  .lux-dot {
+    position: absolute;
+    border-radius: 999px;
+    background: #60a5fa;
+    box-shadow: 0 0 12px 2px rgba(139, 92, 246, 0.5);
+    opacity: 0.55;
+    animation: lux-dot 10s ease-in-out infinite alternate;
+  }
+  .lux-btn-trio {
+    background: linear-gradient(100deg, #0e7490, #2563eb 48%, #7c3aed);
+  }
+  .lux-contact-plane {
+    transition: transform 0.4s ease;
+  }
+  .lux-btn-trio:hover .lux-contact-plane {
+    transform: translate(5px, -4px) rotate(10deg);
+  }
+
+  /* ---------- London locator ---------- */
+  .lux-map {
+    --map-dot: rgba(124, 58, 237, 0.34);
+    --map-grid: rgba(37, 99, 235, 0.22);
+    --map-left: #dbe7fd;
+    --map-right: #c5d6fa;
+    --map-roof: #f7faff;
+    --map-edge: rgba(37, 99, 235, 0.42);
+    --map-ring: #7c3aed;
+    --map-node: #2563eb;
+    --map-sweep: rgba(37, 99, 235, 0.3);
+    --map-pin: #7c3aed;
+    background: linear-gradient(165deg, #ffffff, #eff6ff 45%, #f5f3ff);
+    box-shadow: var(--lux-shadow);
+  }
+  .dark .lux-map {
+    --map-dot: rgba(139, 92, 246, 0.42);
+    --map-grid: rgba(59, 130, 246, 0.3);
+    --map-left: #101c40;
+    --map-right: #0b1430;
+    --map-roof: #1b2c5e;
+    --map-edge: rgba(96, 165, 250, 0.5);
+    --map-ring: #a855f7;
+    --map-node: #22d3ee;
+    --map-sweep: rgba(6, 182, 212, 0.34);
+    --map-pin: #06b6d4;
+    background: radial-gradient(circle at 50% 38%, #101b42, #080f24 55%, #020617);
+  }
+  .lux-map-zoom {
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .lux-map-ground {
+    -webkit-mask: radial-gradient(ellipse 62% 42% at 50% 66%, #000 45%, transparent);
+    mask: radial-gradient(ellipse 62% 42% at 50% 66%, #000 45%, transparent);
+  }
+  .lux-map-fade {
+    animation: lux-map-fade 0.7s ease-out both;
+  }
+  .lux-map-grid {
+    fill: none;
+    stroke: var(--map-grid);
+    stroke-dasharray: 1;
+    animation: lux-map-draw 0.8s ease-out both;
+    animation-delay: calc(0.3s + var(--i) * 0.05s);
+  }
+  .lux-map-building path,
+  .lux-map-office path {
+    stroke: var(--map-edge);
+    stroke-width: 0.8;
+    stroke-linejoin: round;
+  }
+  .lux-map-building path:nth-child(1) { fill: var(--map-left); }
+  .lux-map-building path:nth-child(2) { fill: var(--map-right); }
+  .lux-map-building path:nth-child(3) { fill: var(--map-roof); }
+  .lux-map-office path {
+    fill: url(#map-office);
+    stroke: rgba(255, 255, 255, 0.55);
+  }
+  .lux-map-office path:nth-child(2) { fill: color-mix(in srgb, #4338ca 78%, #06b6d4); }
+  .lux-map-office path:nth-child(3) { fill: #a5f3fc; }
+  .lux-map-radar {
+    position: absolute;
+    left: 5%;
+    top: 49%;
+    width: 90%;
+    height: 45%;
+    border-radius: 50%;
+    overflow: hidden;
+    background: repeating-radial-gradient(closest-side, transparent 0 calc(25% - 1.5px), var(--map-grid) calc(25% - 1px) 25%);
+    animation: lux-map-fade 0.6s ease-out 1.8s both;
+  }
+  .lux-map-radar > i {
+    position: absolute;
+    inset: -50% 0;
+    transform: scaleY(0.5);
+  }
+  .lux-map-radar > i::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(transparent 0 78%, var(--map-sweep));
+    animation: lux-spin 7s linear infinite;
+  }
+  .lux-map-link {
+    fill: none;
+    stroke: url(#map-link);
+    stroke-width: 1.3;
+    stroke-dasharray: 1;
+    opacity: 0.6;
+    animation: lux-map-draw 0.6s ease-out both;
+    animation-delay: calc(1.1s + var(--i) * 0.09s);
+  }
+  .lux-map-node {
+    fill: var(--map-node);
+    animation: lux-map-fade 0.4s ease-out both;
+    animation-delay: calc(0.9s + var(--i) * 0.09s);
+  }
+  .lux-map-node circle:first-child {
+    opacity: 0.28;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: lux-map-node 3.2s ease-in-out infinite alternate;
+    animation-delay: calc(var(--i) * -0.7s);
+  }
+  .lux-map-particle {
+    fill: var(--map-node);
+    opacity: 0.5;
+    animation: lux-dot 9s ease-in-out infinite alternate;
+    animation-delay: calc(var(--i) * -1.3s);
+  }
+  .lux-map-beam {
+    transform-origin: 0 40%;
+    animation: lux-map-fade 0.6s ease-out 2.3s both, lux-map-beam 4s ease-in-out 2.9s infinite alternate;
+  }
+  .lux-map-ring {
+    fill: none;
+    stroke: var(--map-ring);
+    stroke-width: 2.5;
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(calc(0.36 + var(--i) * 0.3));
+    opacity: calc(0.75 - var(--i) * 0.22);
+    animation: lux-map-ring 3.9s ease-out infinite backwards;
+    animation-delay: calc(2.4s + var(--i) * 1.3s);
+  }
+  .lux-map-cable {
+    fill: none;
+    stroke: url(#map-office);
+    stroke-width: 2.5;
+    stroke-dasharray: 1;
+    animation: lux-map-draw 0.7s ease-in-out 2.9s both;
+  }
+  .lux-map-tip {
+    fill: #fff;
+    stroke: var(--map-pin);
+    stroke-width: 3;
+    animation: lux-map-fade 0.3s ease-out 2.2s both;
+  }
+  .lux-map-pin {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 64px;
+    transform: translate(-50%, -100%);
+    border-radius: 20px;
+    cursor: pointer;
+  }
+  .lux-map-drop {
+    animation: lux-map-drop 0.7s cubic-bezier(0.3, 1.5, 0.6, 1) 1.8s both;
+  }
+  .lux-map-drop svg {
+    width: 54px;
+    height: 54px;
+    margin-top: 4px;
+    color: #fff;
+    fill: var(--map-pin);
+    filter: drop-shadow(0 0 8px var(--map-pin));
+    transition: filter 0.3s ease, transform 0.3s ease;
+  }
+  .lux-map-pin:hover svg,
+  .lux-map-pin:focus-visible svg,
+  [data-active="true"] .lux-map-pin svg {
+    transform: translateY(-3px) scale(1.08);
+    filter: drop-shadow(0 0 10px var(--map-pin)) drop-shadow(0 0 22px var(--map-ring));
+  }
+  .lux-map-control {
+    background: var(--lux-glass);
+    box-shadow: inset 0 0 0 1px var(--wow-line), 0 8px 20px -12px rgba(15, 23, 42, 0.5);
+    transition: box-shadow 0.25s ease;
+  }
+  .lux-map-control:hover:not(:disabled) {
+    box-shadow: inset 0 0 0 1.5px var(--wow-brand);
+  }
+  .lux-map-card {
+    animation: lux-map-card 0.6s ease-out 3.4s both;
+  }
+  .lux-map-address {
+    position: relative;
+    background: rgba(255, 255, 255, 0.86);
+    box-shadow: var(--lux-shadow);
+    backdrop-filter: blur(14px);
+    transition: box-shadow 0.4s ease;
+    animation: lux-float 7s ease-in-out infinite;
+  }
+  .dark .lux-map-address {
+    background: rgba(11, 18, 44, 0.84);
+  }
+  [data-active="true"] .lux-map-address {
+    box-shadow: 0 0 0 2px var(--map-pin), 0 0 44px -6px var(--map-ring);
+  }
+}
+/* unlayered, so it also pauses Tailwind and component animations */
+.lux-live[data-live="false"],
+.lux-live[data-live="false"] *,
+.lux-live[data-live="false"] *::before,
+.lux-live[data-live="false"] *::after {
+  animation-play-state: paused !important;
+}
+
+@keyframes lux-dot {
+  to { transform: translate(14px, -26px); opacity: 0.2; }
+}
+@keyframes lux-map-fade {
+  from { opacity: 0; }
+}
+@keyframes lux-map-draw {
+  from { stroke-dashoffset: 1; }
+}
+@keyframes lux-map-node {
+  to { transform: scale(1.7); opacity: 0.1; }
+}
+@keyframes lux-map-beam {
+  to { opacity: 0.7; }
+}
+@keyframes lux-map-ring {
+  from { transform: scale(0.08); opacity: 1; }
+  70% { opacity: 0.6; }
+  to { transform: scale(1); opacity: 0; }
+}
+@keyframes lux-map-drop {
+  from { transform: translateY(-150px); opacity: 0; }
+}
+@keyframes lux-map-card {
+  from { transform: translateY(26px); opacity: 0; }
+}
+
+/* =====================================================
+   SHOP PAGE
+===================================================== */
+@layer components {
+  .lux-shop-rule {
+    background: linear-gradient(90deg, #2563eb, #7c3aed, #06b6d4, #2563eb) 0 0 / 300% 100%;
+    animation: lux-shop-rule 8s linear infinite;
+  }
+  .lux-shop-float {
+    animation: lux-shop-float 6.5s ease-in-out infinite;
+  }
+
+  /* ---------- toolbar ---------- */
+  .lux-shop-field,
+  .lux-shop-field::before {
+    border-radius: 999px;
+  }
+  .lux-shop-field:focus-within {
+    filter: drop-shadow(0 0 12px rgba(99, 102, 241, 0.35));
+  }
+  .lux-shop-filter {
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .lux-shop-filter:hover {
+    transform: translateY(-2px);
+    border-color: var(--wow-brand);
+    box-shadow: var(--lux-btn-shadow);
+  }
+  .lux-shop-select option {
+    color: var(--wow-ink);
+    background: var(--wow-card);
+  }
+
+  /* ---------- card ---------- */
+  .lux-shop-card {
+    --lux-edge: linear-gradient(135deg, #06b6d4, #3b82f6 50%, #8b5cf6);
+  }
+  /* above the book stage */
+  .lux-shop-card > .lux-border {
+    z-index: 1;
+  }
+  .lux-review-card.lux-shop-card > .lux-border::before {
+    opacity: 1;
+    animation-play-state: running;
+    animation-duration: 9s;
+  }
+  .lux-shop-stage {
+    perspective: 900px;
+    background: radial-gradient(circle at 50% 42%, #ffffff, #e6effe 60%, #ece7fe);
+  }
+  .dark .lux-shop-stage {
+    background: radial-gradient(circle at 50% 42%, #1a2756, #0b1431 62%, #080f24);
+  }
+  .lux-shop-gold .lux-ring {
+    background: conic-gradient(transparent 0 6%, #e5c376 30%, #a16207 55%, #f3dc8f 82%, transparent 96%);
+  }
+  .lux-shop-platform {
+    position: absolute;
+    left: 50%;
+    bottom: 6%;
+    width: 66%;
+    max-width: 270px;
+    aspect-ratio: 4.4;
+    transform: translateX(-50%);
+  }
+  .lux-shop-platform > i {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+  }
+  .lux-shop-platform > i:nth-child(1) {
+    inset: -22% -12%;
+    border: 2px solid #22d3ee;
+    border-color: #06b6d4 #8b5cf6 #a855f7 #3b82f6;
+    box-shadow: 0 0 22px rgba(139, 92, 246, 0.4), inset 0 0 18px rgba(6, 182, 212, 0.3);
+    opacity: 0.6;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+  .lux-shop-platform > i:nth-child(2) {
+    transform: translateY(18%);
+    background: linear-gradient(90deg, #06b6d4, #2563eb 50%, #8b5cf6);
+  }
+  .lux-shop-platform > i:nth-child(3) {
+    background: linear-gradient(100deg, #ffffff, #dbeafe 55%, #ddd6fe);
+  }
+  .dark .lux-shop-platform > i:nth-child(3) {
+    background: linear-gradient(100deg, #1e2f66, #131d45 55%, #2c1f63);
+  }
+  .lux-shop-card:hover .lux-shop-platform > i:nth-child(1) {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  .lux-shop-book {
+    transition: transform 0.3s ease-out;
+  }
+  .lux-shop-card:hover .lux-shop-book {
+    transform: scale(1.05) rotateY(-12deg) rotateX(3deg);
+  }
+
+  /* ---------- wishlist and purchase ---------- */
+  .lux-shop-heart {
+    border: 1.5px solid transparent;
+    background:
+      linear-gradient(var(--wow-card), var(--wow-card)) padding-box,
+      linear-gradient(135deg, rgba(37, 99, 235, 0.45), rgba(139, 92, 246, 0.55)) border-box;
+    transition: color 0.25s ease, transform 0.25s ease;
+  }
+  .lux-shop-heart svg {
+    transition: transform 0.25s ease;
+  }
+  .lux-shop-heart:hover svg {
+    transform: scale(1.18);
+  }
+  .lux-shop-heart:active {
+    transform: scale(0.92);
+  }
+  .lux-shop-bag,
+  .lux-shop-out {
+    transition: transform 0.3s ease;
+  }
+  .lux-shop-buy:hover {
+    box-shadow: 0 0 34px -6px rgba(99, 102, 241, 0.85);
+  }
+  .lux-shop-buy:hover .lux-shop-bag {
+    transform: translateY(-2px) rotate(-8deg);
+  }
+  .lux-shop-buy:hover .lux-shop-out {
+    transform: translate(3px, -3px);
+  }
+  .lux-shop-buy:active {
+    transform: scale(0.97);
+  }
+
+  .lux-shop-drawer {
+    background: var(--review-bg);
+    border-left: 1px solid var(--wow-line);
+    box-shadow: -30px 0 80px -30px rgba(30, 64, 175, 0.5);
+  }
+}
+/* themed option list where the browser supports it; others keep their own list */
+@supports (appearance: base-select) {
+  .lux-shop-select,
+  .lux-shop-select::picker(select) {
+    appearance: base-select;
+  }
+  .lux-shop-select {
+    display: flex;
+    align-items: center;
+  }
+  .lux-shop-select::picker-icon {
+    display: none;
+  }
+  .lux-shop-select::picker(select) {
+    margin-top: 8px;
+    padding: 6px;
+    border: 1px solid var(--wow-line);
+    border-radius: 20px;
+    background: var(--wow-card);
+    box-shadow: 0 24px 50px -20px rgba(30, 64, 175, 0.5);
+  }
+  .lux-shop-select option {
+    padding: 11px 14px;
+    border-radius: 14px;
+  }
+  .lux-shop-select option:is(:hover, :focus-visible) {
+    background: rgba(99, 102, 241, 0.16);
+    outline: none;
+  }
+  .lux-shop-select option:checked {
+    color: #fff;
+    background: linear-gradient(100deg, #2563eb, #7c3aed);
+  }
+  .lux-shop-select option::checkmark {
+    display: none;
+  }
+}
+@keyframes lux-shop-rule {
+  to { background-position: 300% 0; }
+}
+@keyframes lux-shop-float {
+  50% { transform: translateY(-8px); }
+}

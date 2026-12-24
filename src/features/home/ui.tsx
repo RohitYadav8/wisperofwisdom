@@ -19,26 +19,6 @@ export function Stars({ className = "" }: { className?: string }) {
   );
 }
 
-/* Optional eyebrow above a single-style serif heading (text is shown exactly as passed). */
-export function SectionHeading({
-  eyebrow,
-  title,
-  center = false,
-}: {
-  eyebrow?: string;
-  title: string;
-  center?: boolean;
-}) {
-  return (
-    <div className={center ? "text-center" : ""}>
-      {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-      <h2 className="wow-serif mt-3 text-4xl font-semibold leading-[1.05] tracking-[-0.015em] sm:text-5xl">
-        {title}
-      </h2>
-    </div>
-  );
-}
-
 type PillLinkProps = {
   href: string;
   children: React.ReactNode;
