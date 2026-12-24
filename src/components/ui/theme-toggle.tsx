@@ -23,7 +23,7 @@ export function ThemeToggle() {
   return (
     <button
       type="button"
-      onClick={() => setTheme(isDark ? "light" : "dark")}
+      onClick={() => setTheme(isDark ? "light" : "dark", { transition: "fade" })}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[var(--wow-line,rgba(11,34,51,0.1))] text-[var(--wow-ink-2,#334155)] transition hover:border-[var(--wow-ink,#0b2233)] hover:text-[var(--wow-ink,#0b2233)]"
     >
