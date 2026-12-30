@@ -1,0 +1,168 @@
+/* About Us page only. Everything is scoped to .lux-about and builds on lux.css,
+   which also switches off every lux-* animation for prefers-reduced-motion. */
+.lux-about {
+  --wow-paper: #f8fafc;
+  --wow-card: #ffffff;
+  --lux-hero: linear-gradient(120deg, #ffffff 0%, #e8f1ff 50%, #ede9fe 100%);
+  --lux-btn: linear-gradient(100deg, #2563eb, #7c3aed);
+  --lux-edge: linear-gradient(135deg, rgba(0, 191, 255, 0.55), rgba(37, 99, 235, 0.4) 45%, rgba(124, 58, 237, 0.5));
+  --lux-beam: conic-gradient(transparent 0 50%, #00bfff 68%, #2563eb 80%, #7c3aed 92%, transparent);
+  --about-waves: 0.4;
+  overflow-x: clip;
+  background: var(--wow-paper);
+  color: var(--wow-ink);
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+.dark .lux-about {
+  --wow-paper: #030712;
+  --wow-card: #10182f;
+  --wow-ink: #ffffff;
+  --lux-hero: linear-gradient(120deg, #030712 0%, #0a1a4a 50%, #1e1052 100%);
+  --lux-glass: linear-gradient(145deg, rgba(16, 24, 47, 0.92), rgba(16, 24, 47, 0.74) 55%, rgba(31, 20, 74, 0.8));
+  --review-card: linear-gradient(150deg, rgba(16, 24, 47, 0.94), rgba(20, 18, 56, 0.86));
+  --lux-edge: linear-gradient(135deg, rgba(0, 191, 255, 0.7), rgba(37, 99, 235, 0.55) 45%, rgba(124, 58, 237, 0.75));
+  --lux-shadow: 0 0 44px -14px rgba(37, 99, 235, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --lux-shadow-hover: 0 0 60px -10px rgba(124, 58, 237, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  --about-waves: 0.55;
+}
+.lux-about :is(a, button):focus-visible {
+  outline: 2px solid var(--wow-brand);
+  outline-offset: 3px;
+}
+
+@layer components {
+  .lux-about-word {
+    padding-bottom: 0.08em;
+    background: linear-gradient(100deg, #0369a1, #2563eb 60%, #4f46e5);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .dark .lux-about-word {
+    background-image: linear-gradient(100deg, #00bfff, #3b9bff 60%, #60a5fa);
+  }
+
+  /* ---------- light lines ---------- */
+  .lux-about-waves {
+    position: absolute;
+    left: 0;
+    right: 0;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: var(--about-waves);
+    -webkit-mask-image: linear-gradient(90deg, #000, rgba(0, 0, 0, 0.25) 30% 70%, #000);
+    mask-image: linear-gradient(90deg, #000, rgba(0, 0, 0, 0.25) 30% 70%, #000);
+  }
+  .lux-about-waves svg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 200%;
+    max-width: none;
+    height: 100%;
+  }
+
+  /* ---------- video ---------- */
+  .lux-about-glow {
+    background:
+      radial-gradient(closest-side, rgba(37, 99, 235, 0.38), transparent) 0 50% / 70% 100% no-repeat,
+      radial-gradient(closest-side, rgba(124, 58, 237, 0.38), transparent) 100% 50% / 70% 100% no-repeat;
+    animation: lux-pulse 8s ease-in-out infinite;
+  }
+  .lux-about-frame {
+    background: linear-gradient(135deg, #00bfff, #2563eb 45%, #7c3aed);
+    box-shadow: 0 30px 70px -34px rgba(37, 99, 235, 0.7);
+  }
+  .lux-about-frame > .lux-border {
+    padding: 3px;
+    background: none;
+    --lux-beam: conic-gradient(transparent 0 72%, rgba(255, 255, 255, 0.95) 86%, transparent);
+  }
+
+  /* ---------- book platform ---------- */
+  .lux-about-platform {
+    position: absolute;
+    left: 7%;
+    right: 7%;
+    bottom: 5%;
+    aspect-ratio: 4.2;
+  }
+  .lux-about-platform > * {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+  }
+  .lux-about-platform > i:nth-of-type(1) {
+    transform: translateY(20%);
+    background: linear-gradient(90deg, #00bfff, #2563eb 50%, #7c3aed);
+    box-shadow: 0 18px 50px -8px rgba(59, 91, 246, 0.65);
+  }
+  .lux-about-platform > i:nth-of-type(2) {
+    background: linear-gradient(100deg, #ffffff, #dbeafe 55%, #ddd6fe);
+  }
+  .dark .lux-about-platform > i:nth-of-type(2) {
+    background: linear-gradient(100deg, #17306f, #10182f 55%, #2c1f63);
+  }
+  .lux-about-platform > i:nth-of-type(3) {
+    inset: 16%;
+    border: 2px solid rgba(37, 99, 235, 0.45);
+    box-shadow: 0 0 22px rgba(0, 191, 255, 0.5), inset 0 0 22px rgba(124, 58, 237, 0.4);
+  }
+  .lux-about-platform > b {
+    border: 2px solid;
+    border-color: #00bfff #7c3aed #7c3aed #2563eb;
+    opacity: 0.45;
+    transform: scale(1.1);
+  }
+  .lux-about-platform > b:last-child {
+    transform: scale(1.2);
+    opacity: 0.2;
+  }
+
+  /* ---------- testimonials ---------- */
+  .lux-review-card.lux-about-review > .lux-border::before {
+    opacity: 1;
+    animation-duration: 10s;
+    animation-play-state: running;
+  }
+  .lux-about-quote {
+    width: 52px;
+    height: 52px;
+    transform: rotate(180deg); /* the icon is a closing quote */
+    fill: #2563eb;
+    filter: drop-shadow(0 6px 14px rgba(37, 99, 235, 0.45));
+  }
+  .dark .lux-about-quote {
+    fill: #00bfff;
+  }
+  .lux-review-violet .lux-about-quote {
+    fill: #7c3aed;
+  }
+  .dark .lux-review-violet .lux-about-quote {
+    fill: #a78bfa;
+  }
+  .lux-about-star {
+    animation: lux-about-star 3.2s ease-in-out infinite;
+  }
+}
+
+/* these elements have no lux- class of their own, so lux.css cannot switch them off */
+@media (prefers-reduced-motion: no-preference) {
+  .lux-about-waves svg {
+    animation: lux-wave 34s linear infinite;
+  }
+  .lux-about-platform > b {
+    animation: lux-about-ring 5s ease-out infinite;
+  }
+  .lux-about-platform > b:last-child {
+    animation-delay: -2.5s;
+  }
+}
+
+@keyframes lux-about-ring {
+  from { transform: scale(0.95); opacity: 0.8; }
+  to { transform: scale(1.32); opacity: 0; }
+}
+@keyframes lux-about-star {
+  50% { transform: scale(1.16); filter: drop-shadow(0 0 7px rgba(212, 175, 55, 0.85)); }
+}
